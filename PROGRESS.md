@@ -98,7 +98,7 @@ git-recoverable; line optional+ephemeral; symbol-less files use a stable landmar
 `legacy-archaeologist` and `architecture-view`; `repro-planner` should get the same (his work agent).
 
 ## Finish-line plan (post-deadline — no date pressure)
-Sep-30 deadline passed at **~65% complete** (of the whole 5-phase plan). **Re-estimated 2026-11-10: ~75%** (Mars Rover counted complete). By lens: capability ~75% · hours-weighted ~mid-40s · raw checkboxes ~33% (9.5/29) — the gap is mostly unticked readings and formal items; the applied work isn't a box. No dates now — just a
+Sep-30 deadline passed at **~65% complete** (of the whole 5-phase plan). **Re-estimated 2026-12-03: ~80%** (was ~75% on 2026-11-10; Mars Rover counted complete; spec-driven reading block done). By lens: capability ~80% · hours-weighted ~mid-50s · raw checkboxes ~47% (13.5/29, up from 9.5) — the gap is mostly unticked readings and formal items; the applied work isn't a box. **Remaining:** ~3h without D/E (synthesis ~0.5h, Session C ~1h, Academy subagents+MCP ~1h, "TDD & AI gap" reading 15m); D (~4–5h) and E (~1h) add ~5–6h and are under review (memory: `revisit-sessions-d-e`). Not counted in the boxes: the DeepLearning.AI course, three Farley sources, and the `tdd-pairing` / `work-order` baseline edits. No dates now — just a
 clean sequence to finish: **~5–6 focused ~1-hr sessions.** (The dated Week 1–4 schedule below is
 **historical**.)
 
@@ -132,9 +132,12 @@ clean sequence to finish: **~5–6 focused ~1-hr sessions.** (The dated Week 1�
   - [x] 2. Dave Farley free (done 2026-11-26): "Acceptance Testing Is the FUTURE of Programming", "How to Actually Succeed with AI Development", Tessl essay "Vibe coding is not the best we can do". (*Correction:* "TDD with an AI Agent" is by Younes / The Software Cook, not Farley — optional, ~1h, unwatched.) → decide on his paid course 404 (ATDD, £599; Black Friday code `BFCM2026` 30% off until 11/30)
   - [x] 3. Uncle Bob "Agentic Discipline" (watched 2026-11-26; notes: `notes/agentic-discipline.md`)
   - [x] 4. Willison Testing & QA ✅ 2026-12-03 · Harper Reed ✅ 2026-11-27 · GitHub Spec Kit intro ✅ 2026-12-03 (deeper read deferred) → **next: cross-source synthesis in `notes/spec-driven-ai.md`**
-  - [ ] 5. Session C (slash command, hook, `claude -p`, `/rewind`) — may spill to Fri morning
-- **Fri 11/27 (~5h):** Session D (eval + adversarial review; make the review target a small spec-driven feature; optional rep: run an *executable* acceptance loop — behave/pytest-bdd — the Rover skipped) → Session E (subscribe, Indragie, stay-current note, final commit 🎉)
-- Clojure port questions parked until after Fri (memory: `clojure-mars-rover-decisions`).
+  - [ ] 5. Session C (slash command, hook, `claude -p`, `/rewind`) — **not started** (slipped past Thanksgiving week; no date pressure). *Note:* Larry enabled a per-reviewer "hook" in `con:pr-review` (its own `build:`/`tests:` config, not a Claude Code `settings.json` hook) — likely does **not** count here; unconfirmed.
+  - [ ] 6. **Next: write the cross-source synthesis** in `notes/spec-driven-ai.md` (process · behavior · quality layers; what `tdd-pairing` should absorb; what the Rover skipped).
+- **Fri 11/27 (~5h) — NOT DONE, under review:** Session D (eval + adversarial review; optional executable-acceptance rep — behave/pytest-bdd) → Session E (subscribe, Indragie, stay-current note, final commit 🎉). Larry says D/E seem less valuable: **ask do / shrink / drop when reached** (memory: `revisit-sessions-d-e`).
+- **Also pending:** `work-order` has no git home (user-level copies only); Windows copies of `tdd-pairing` / `work-order` are ahead of WSL (CON-2551 lessons) — decide whether to sync.
+- **Done 2026-12-03 outside the boxes:** added "baseline first" to `tdd-pairing` and `work-order`; found that the *live* `con:pr-review` plugin already runs tests (an edit to the unloaded personal copy was reverted; lesson: confirm which copy is loaded).
+- Clojure port questions parked (memory: `clojure-mars-rover-decisions`).
 
 **Reading (Larry *wants* to do these — not skipped; sequence when we reach them):** the Phase-2 list
 (Martin "Clean AI" video, Harper Reed, Willison red/green, GitHub Spec Kit) and the Phase-3 readings.
