@@ -25,6 +25,22 @@ Two framing rules before anything:
    judgment.** When in doubt about design or domain behavior, stop and ask —
    that pause is the point of pairing, not a failure of it.
 
+## Session start: baseline first
+
+Before the first test, and before proposing anything:
+
+1. **Run the existing suite and record the baseline** — which tests exist,
+   which pass, which already fail (by name). Report it to Larry.
+2. **Pre-existing failures are neither yours nor regressions.** Name them; do
+   not fix them as a side effect. "Safe to commit" = everything in the
+   baseline that passed still passes.
+3. **No test project yet?** That is the first thing to fix, not a reason to
+   proceed untested: start with the smoke test (see Planning).
+4. **Re-run at the end and compare by test name**, not by count.
+
+(Larry's standing rule, promoted from the conventions list because it has to
+happen first.)
+
 ## The two loops
 
 ```
@@ -130,9 +146,8 @@ The sharpest discipline isn't red/green mechanics — it's domain judgment.
 
 ## Standing conventions to apply (unless Larry says otherwise)
 
-- **Baseline before changing** — run the tests and record pre-existing failures
-  first, so they aren't mistaken for regressions. "Safe to commit" = everything
-  that was passing still passes.
+- **Baseline before changing** — now a numbered step: see *Session start*
+  above.
 - **Refactor before adding** — if the code about to be extended has a clear
   smell, do a behavior-preserving refactor first, as its own green commit, then
   build on the cleaned base.
