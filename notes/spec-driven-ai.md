@@ -246,7 +246,39 @@ software-engineering discipline on AI-generated code. Two items stood out:
     read the chapter's method first (I haven't).
 
 **Open:** I'd treat #11 as a small task outside the reading plan. Decide when to schedule it.
-### 4c. GitHub Spec Kit — (pending)
+### 4c. GitHub Spec Kit (introduction) — done 2026-12-03
+
+Source: Larry's notes in [`spec-kit-introduction.md`](./spec-kit-introduction.md). Recorded as Larry reports it; I
+haven't read Spec Kit's own docs.
+
+**Claim (Larry's reading):** Spec Kit is a **toolkit for building your own process**, offering many "primitives"
+(capabilities) that can be combined into a personal or team workflow. He wishes he had seen them **before changing
+`pr-review`**. He would like to look into them further when time allows.
+
+**Larry's observation:** for 10–15 years, writing an application has meant (1) creating an outline, (2) finding and
+referencing packages (libraries, jars) to implement functionality, and (3) keeping up with package changes. He doesn't
+think AI-assisted development changes that general flow, though many developers (or "influencers") seem to.
+
+**vs our practice and the other sources**
+- **Matches "build your own workflow as a skill"** (DeepLearning.AI) and what `tdd-pairing`, `legacy-change`,
+  `work-order` and `pr-review` already are. Spec Kit offers the primitives; we hand-built ours from practice. The
+  open question is whether any of its primitives would have improved ours, and it was not read in depth.
+- **His "same flow" view is a counterweight to the other sources.** Podjarny/Farley frame AI as a real shift
+  (specify the solution; code is one path). Larry's view is that the *shape* of the work (outline, compose, maintain)
+  persists. They aren't necessarily in conflict: the *typing* moves and the *engineering* stays. This matches his
+  Reed critique (4a) that the sources say little about maintenance and the "-ilities".
+- *My inference, not his:* the DeepLearning.AI constitution (mission, **tech stack**, roadmap) is essentially his
+  step 1 plus step 2 written down, so that course may fit his claim rather than contradict it.
+
+**Hypothesis to test**
+13. **Compare before changing:** next time a skill is built or revised (e.g. `pr-review`), look at Spec Kit's
+    primitives first and note which, if any, would have shortened the work. Cheap, and it answers "would I have
+    done it differently?"
+
+**Open:** he wants to read Spec Kit in more depth later. That's a deferred item, not part of this plan.
+
+## Where this leaves block 4
+Reed, Willison and Spec Kit are done. Sources are all in; the synthesis is the next step.
 
 ## Cross-source synthesis — (after block 4)
 Where sources agree with `tdd-pairing` · where they differ · what the Rover skipped (the executable outer loop).
