@@ -212,7 +212,40 @@ convinced.
     then make a *second* change a month later and compare effort against a hand-structured baseline. Needs real
     work; park it until `tdd-pairing` is used on a real ticket. Until then, treat the claim as unproven, as Larry does.
 
-### 4b. Willison red/green — (pending)
+### 4b. Willison — "Testing and QA" section (*Agentic Engineering Patterns*) — done 2026-12-03
+
+Source: Larry's notes in [`willison-testing-and-qa.md`](./willison-testing-and-qa.md), covering three chapters:
+[Red/green TDD](https://simonwillison.net/guides/agentic-engineering-patterns/red-green-tdd/),
+[First run the tests](https://simonwillison.net/guides/agentic-engineering-patterns/first-run-the-tests/) and
+[Agentic manual testing](https://simonwillison.net/guides/agentic-engineering-patterns/agentic-manual-testing/).
+Recorded as Larry reports it; I haven't read the chapters. (An earlier fetch showed the red/green chapter is short
+and says: confirm the tests fail before implementing, write tests first.)
+
+**Larry's reading:** liked the ideas, partly because he favors TDD (especially with AI) and anyone imposing real
+software-engineering discipline on AI-generated code. Two items stood out:
+- **"First run the tests"** (Larry's notes say "first run the code"): he thinks his own **`pr-review` skill** should do
+  this first, and is unsure whether it does now.
+- **Agentic manual testing** intrigues him because his work codebase has **erratic unit-test coverage**, QA is being
+  asked to test more per unit time to keep up with faster code change, and the problem has long been hard.
+
+**vs our practice**
+- **Agrees with `tdd-pairing`** on the red-before-green rule, but adds nothing beyond it. The skill is more demanding
+  (faking green, anchor vs independent oracle, human directs design).
+- **"First run the tests" = baseline-first**, already Larry's default in the global `CLAUDE.md` ("run the tests and
+  record what already fails before touching anything"). Applying it to the *review* path (`pr-review`) is the new
+  step, not the idea.
+- **Agentic manual testing fills a gap we haven't touched:** all our verification so far was automated tests. The
+  work codebase has weak test coverage, which is the case where `legacy-change` characterization tests and manual
+  agent-driven testing might combine.
+
+**Hypotheses to test**
+11. **`pr-review` should run the tests first** (baseline) and report pre-existing failures separately from the
+    PR's. Check the skill; if it doesn't, that is a concrete, small change to make. *Action item, not yet started.*
+12. **Agentic manual testing on the erratic-coverage code:** drive a feature manually through an agent to find
+    defects that unit tests miss, then turn what it finds into characterization tests. Needs a real target at work;
+    read the chapter's method first (I haven't).
+
+**Open:** I'd treat #11 as a small task outside the reading plan. Decide when to schedule it.
 ### 4c. GitHub Spec Kit — (pending)
 
 ## Cross-source synthesis — (after block 4)
