@@ -232,20 +232,27 @@ software-engineering discipline on AI-generated code. Two items stood out:
 - **Agrees with `tdd-pairing`** on the red-before-green rule, but adds nothing beyond it. The skill is more demanding
   (faking green, anchor vs independent oracle, human directs design).
 - **"First run the tests" = baseline-first**, already Larry's default in the global `CLAUDE.md` ("run the tests and
-  record what already fails before touching anything"). Applying it to the *review* path (`pr-review`) is the new
-  step, not the idea.
+  record what already fails before touching anything"). Applying it to the *review* path (`pr-review`) turned out to
+  be already done in the live skill (see #11), so nothing new there.
 - **Agentic manual testing fills a gap we haven't touched:** all our verification so far was automated tests. The
   work codebase has weak test coverage, which is the case where `legacy-change` characterization tests and manual
   agent-driven testing might combine.
 
 **Hypotheses to test**
 11. **`pr-review` should run the tests first** (baseline) and report pre-existing failures separately from the
-    PR's. Check the skill; if it doesn't, that is a concrete, small change to make. *Action item, not yet started.*
+    PR's. **RESOLVED 2026-12-03: the live skill already does.** The live skill is the team plugin `con:pr-review`
+    (connector-tools 1.8.0, loaded from `~/.claude/plugins/cache/`). Step 4 builds, then runs tests with a
+    *declared, never guessed* command (reviewer hook `tests:` key, else `$UNIT_TEST_COMMAND` from the **target**
+    branch's `CLAUDE.md`), baselines failures, and uses ⊘ for environmental problems.
+    *Correction:* I first reported "no" after reading a different file, the unloaded personal copy in
+    `~/source/repos/skills/pr-review` (Marcos's import, branch `customize-pr-review`), and made and then **reverted**
+    an edit there (`9a4a7f7`, reverted in `097ee74`) that contradicted the plugin's design. Lesson: before judging a
+    skill, confirm *which copy is loaded* (compare the frontmatter description with the one in the skill list).
 12. **Agentic manual testing on the erratic-coverage code:** drive a feature manually through an agent to find
     defects that unit tests miss, then turn what it finds into characterization tests. Needs a real target at work;
     read the chapter's method first (I haven't).
 
-**Open:** I'd treat #11 as a small task outside the reading plan. Decide when to schedule it.
+**Open:** none for #11 (resolved). #12 needs a real target at work.
 ### 4c. GitHub Spec Kit (introduction) — done 2026-12-03
 
 Source: Larry's notes in [`spec-kit-introduction.md`](./spec-kit-introduction.md). Recorded as Larry reports it; I
