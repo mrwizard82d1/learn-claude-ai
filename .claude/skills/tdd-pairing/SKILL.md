@@ -54,6 +54,11 @@ INNER (unit, repeats):                         red -> green -> refactor(or skip)
   cycle until the scenario is satisfied ("green acceptance"), then move to the
   next feature. Outline the features first, detail each just before building it
   (outline-first recursion).
+- **"Acceptance" means the spec run through the product path** - the real app, by
+  Larry by hand (or Reqnroll once wired). A test that fakes the product's collaborators
+  is inner loop, never acceptance, however closely it mirrors a scenario. The outer red
+  is Larry's to witness: inner red/green may run unattended only after he reports it.
+  (CON-2551: xUnit tests were mislabelled "green acceptance"; the Gherkin was never run.)
 - **Plan = the ordered list of unit tests**, revealed one test at a time. TDD
   deliberately exposes the plan incrementally; no big design up front. The plan
   is allowed to change as the design teaches you.
@@ -87,6 +92,21 @@ INNER (unit, repeats):                         red -> green -> refactor(or skip)
   wrong-reason pass hiding a latent bug (a space-containing string read as int
   yielding 32; `add("0")` passing under `return 0` only because `0 == 0`). Chase
   unexpected greens as hard as reds — a test that can't fail can't drive anything.
+
+## Finish gate (optional): measure, fix, measure
+
+After green acceptance and before calling the change done: Martin's loop, applied to
+*this change*. Skip it for a trivial change, or when Larry says so.
+
+1. **Measure** against Larry's goals in the global `CLAUDE.md` (condition coverage of
+   added/modified code, complexity, argument count, names) and, for whether the tests
+   bite, the `test-strength` skill (condition coverage, mutation). Also look for
+   duplication the change introduced. The numbers live in those places; do not restate
+   or loosen them here.
+2. **Fix the weakest one**, as its own refactor commit under green. Never bundle it with
+   behavior.
+3. **Measure again.** Stop by the `work-order` stopping rule if there is one, else when
+   Larry says. Use the tools the repo already has; do not add a dependency silently.
 
 ## The AI gap — what you will do wrong if left unguided
 
