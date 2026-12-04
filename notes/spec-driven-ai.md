@@ -284,8 +284,118 @@ think AI-assisted development changes that general flow, though many developers 
 
 **Open:** he wants to read Spec Kit in more depth later. That's a deferred item, not part of this plan.
 
-## Where this leaves block 4
-Reed, Willison and Spec Kit are done. Sources are all in; the synthesis is the next step.
+## Cross-source synthesis — DECIDED 2026-12-04 (see "Outcome" below the decisions table)
 
-## Cross-source synthesis — (after block 4)
-Where sources agree with `tdd-pairing` · where they differ · what the Rover skipped (the executable outer loop).
+Built for decisions, not summary. Everything below rests on **second-hand sources** (Larry's notes; I have not watched
+the videos or read most chapters) and, for Farley, on **one reported experiment**. Treat agreements as encouraging,
+not proven. Hypotheses are numbered as in the sections above; sections 1 and 2 both reuse 1–3, so here they are
+prefixed **D1–D3** (DeepLearning.AI) and **F1–F3** (Farley video 1).
+
+### The picture
+
+Three layers, and a counterweight:
+
+| Layer | Question it answers | Sources | Our version today |
+|---|---|---|---|
+| **Process** | How do we get from idea to agent-written code? | DeepLearning.AI, Reed, Spec Kit | `SPEC.md`, plan, `tdd-pairing`, `work-order` (hand-built) |
+| **Behavior** | How do we know it does the right thing? | Farley (both videos, Tessl essay) | Outer acceptance loop. **Written, never executed on the Rover.** |
+| **Quality** | Is it well engineered, not just correct? | Martin | Six change-quality goals, `test-strength`, hand-run mutation |
+| *Counterweight* | Does AI change the shape of the work? | Larry (Spec Kit notes, Reed critique) | The typing moves; outline, compose and maintain stay |
+
+**Where the sources agree with `tdd-pairing`:** red before green; tests must be able to fail; independent verification
+beats AI-written confirming tests (Farley) and a surprising pass is a signal (our own rule); change as experiment
+(Podjarny) is how we already work; nobody trusts raw generation (Farley: "almost correct", Martin: measure and fix);
+build your own workflow as a skill (DeepLearning.AI, Spec Kit).
+
+**Where the sources go beyond or against it:**
+1. **Executable acceptance** (Farley). Our fixed points were unit tests only.
+2. **Hidden tests** (Farley). We never withheld any.
+3. **A quality gate after green** (Martin). We have the goals and the tools but not as a step in the loop.
+4. **A project-level constitution** (DeepLearning.AI), separate from per-feature specs. We never named the layer.
+5. **Spec strong enough for *any* passing path** (Podjarny/Farley). Ours leaned on Larry steering the design, which
+   pinned the path.
+6. **"Need not inspect every line"** (Farley). We read every step. His condition is reliable verification, which the
+   Rover lacked, so reading was the right call there.
+
+**What the sources do *not* cover (so our practice has to):** domain judgment (the Rover's bounds, placement and halt
+rules were Larry's), long-term maintenance (Reed and the course are thin; Larry's critique), and legacy code
+(`legacy-change` characterizes observed behavior; the course trusts docs).
+
+### What the Rover would have needed to run acceptance for real
+
+Our decision (SPEC.md) was documentation-only, which was reasonable for a kata. To make the outer loop executable:
+- A runner (`behave` or `pytest-bdd`; both were named as options earlier) and one **step definition per Given/When/Then**
+  mapping `mars-rover.feature` to `Grid.place` / `Grid.execute`. The `@f7` scenarios already exist in Gherkin.
+- My estimate, unverified: about 1–1.5 hours, dominated by step definitions and by deciding which Examples rows to
+  keep, since many unit tests already cover them.
+- What it would buy: answers F1 (does the inner loop still add value when acceptance is executable?) and shows
+  whether the `.feature` caught anything the unit tests did not. On a kata with 20 passing unit tests, expect it to
+  catch little; the learning is in the *practice*, not the Rover.
+- This was the optional rep in Session D. If D is dropped, this goes with it, unless you pull it out.
+
+### Decisions for Larry
+
+Recommendations are mine; the right-hand column is yours. **Adopt** = change the skill now · **Trial** = try once on
+real work before changing anything · **Park** = wait for a trigger · **Drop**.
+
+| # | Candidate | Cost | Evidence | My lean | Larry |
+|---|---|---|---|---|---|
+| A | Add a **finish gate** to `tdd-pairing` after green acceptance: run the quality measures (coverage on changed code, complexity, mutation/`test-strength`, duplication) and fix, then re-measure. Reference the `CLAUDE.md` goals and `test-strength`; do not duplicate them. (H7, H8) | ~15 lines | Martin's demo; our hand-run mutation | **Adopt** as optional step | Agreed |
+| B | Make `tdd-pairing` explicit that acceptance means the spec **run through the product path**, not a faked unit test. *The Windows copy already says this* (CON-2551); the WSL and repo copies do not. | Sync, not write | Real incident, CON-2551 | **Adopt** by syncing Windows → WSL and repo | Agreed |
+| C | Add a **constitution header** (mission, tech stack, roadmap) to the `SPEC.md` idiom in `tdd-pairing` (D1) | ~3 lines | Course; your reading | **Trial** on next real project, then adopt | Agreed |
+| D | Add **hidden/held-out acceptance examples** as a tactic (H5) | Small | Farley essay only | **Trial** on a kata first | I'd like to run an experiment on this. I'm not quite convinced. I understand its value in training neural networks, but don't quite see how it applies to my work. |
+| E | Add a one-line **hypothesis and outcome per change** to the `worked-examples.md` template (H4) | 1 line | Podjarny; our habit | **Adopt** (nearly free) | Again. I'm not certain about this and would like to run an experiment. |
+| F | Decide which choices are **requirements** (put in the spec) vs the agent's **implementation path** (H2b consequence, D1) | Principle | Podjarny/Farley | **Your call.** Lean: keep steering the design; write any design direction that is a *requirement* into the spec so it survives a re-run | I think this is where my software engineering experience adds value. I think I do this out of habit, but I could be wrong. |
+| G | Keep **reading generated code** until acceptance is executable (Farley's condition) | None | Farley's own caveat | **Confirm** as standing position | I had not thought of this idea, but I think it is both reasonable and valuable. |
+
+### Outcome (2026-12-04)
+
+- **A: adopted, done.** "Finish gate (optional): measure, fix, measure" is in `tdd-pairing`, before "The AI gap". It
+  points at the `CLAUDE.md` goals and `test-strength` rather than restating them.
+- **B: adopted, done.** Windows `tdd-pairing` was a strict superset, so it was copied over the WSL and repo copies,
+  then A was applied to all three. **All three copies are now byte-identical.** `work-order` still drifts (Windows
+  ahead by ~27 lines); B named only `tdd-pairing`, so that sync is a separate decision.
+- **C: trial, then adopt.** Try the constitution header on the next real project.
+- **G: confirmed** as a standing position (Larry: "reasonable and valuable"; new to him).
+- **D, E, F: experiments, not adoptions.** Larry is unconvinced of D and E, and unsure about F. Reasonable. Notes and
+  suggested designs below; each needs a **prediction written down before the run**, as `work-order` already says.
+
+**D: hidden tests.** Larry's neural-network analogy is the right one, and it shows where this does and does not apply.
+A held-out set guards against *overfitting to the visible examples*. The agent-coding equivalent is the agent
+special-casing the visible examples. Under pairing, fake-it plus triangulation already covers that, and you watch every
+test, so hidden tests likely add little there. The case they target is an **unattended** agent running against a fixed
+acceptance suite (the `work-order` mode). Experiment: on a kata, write 3 visible and 3 hidden examples, let an agent
+implement unattended from the visible ones only, then run the hidden. If it passes without special effort, hidden
+tests add nothing in that setting; drop D. If it fails, the failure shows how it generalized.
+
+**E: hypothesis and outcome per change.** Experiment: add the line to **three** consecutive changes, then ask whether
+any entry changed a later decision. If none did, drop it. Cheap enough that the answer is worth having.
+
+**F: requirements vs implementation path.** Larry suspects he does this by habit but is unsure. There is already some
+evidence in the repo: `SPEC.md` records the F7 decisions (halt stops the batch, `Placed | OffGrid`, edge-inclusive
+square bounds). Whether it records *enough* is untested. Test: give a fresh agent only `SPEC.md` and
+`mars-rover.feature`, have it implement F7, and compare with the Rover. Every behavior that differs is a requirement
+that lived only in Larry's head. This also covers F2 (run the same spec twice, compare paths). About 30–45 minutes, no
+real work needed, and it is the single most informative experiment of the three.
+
+### Hypothesis triage (16 total)
+
+- **Answered or folded in:** D2 (validation weaker than executable acceptance: Farley says yes, as reported) · F3 (who
+  writes the acceptance tests: you author or review, already our rule) · 8 (merged into A) · 11 (resolved: the live
+  `con:pr-review` runs tests) · 13 (folded into E as a habit, no work).
+- **Cheap trials:** D1 (constitution) · 4 (hypothesis log) · 5 (hidden tests) · F2 (run the same executable spec twice
+  and compare the paths) · 7 (the combined loop, via A).
+- **Needs real work or time:** D3 (doc-derived vs characterized brownfield) · F1 (acceptance-only vs double loop) ·
+  6 (is verification the bottleneck? time spec, generation and verification on a real ticket) · 10 ("engineering no
+  longer matters", needs about a month) · 12 (agentic manual testing; read the chapter first, ~15 min).
+- **Needs a small check first:** 9 (do mutation tools exist for Python and C#?). `test-strength` already covers
+  mutation tooling per its description, so check that skill instead of Martin's own tools.
+
+### Caveats
+
+- No source here was independently checked. Farley's result is a single reported experiment; Martin's demo app was
+  simple; the DeepLearning.AI course is introductory.
+- Your Spec Kit observation, that AI changes the typing but not the shape of the work, is the least-contested claim
+  here and the best guard against hype. None of the sources contradict it.
+- The 16 hypotheses are mostly small and cheap. Resist running all of them; the value is in the few that change how
+  you work next.
