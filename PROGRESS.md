@@ -176,11 +176,11 @@ Remaining ≈ **~17 hours**. Weekdays Sep 8 → Wed Sep 30 (Mon Sep 7 is **Labor
 - [x] Practice: context hygiene — used `/compact` (mid-session save) and `/clear` (to de-poison the RPA discovery run) in real use · `/rewind` ✅ 2026-12-12
 - [ ] **Phase 1 exit:** you can drive the whole tool surface, not just familiar paths
 **Phase 2 — formalize the discipline**
-- [ ] Martin "Clean AI: Agentic Discipline" (your queued episode) · ~1h *(skip if paywalled)*
-- [ ] Harper Reed — "My LLM codegen workflow" · 20m
-- [ ] Willison — "Red/green TDD" chapter · 30m
-- [ ] "TDD & AI: the gap between claim and practice" · 15m
-- [ ] GitHub Spec Kit — skim · ~1h
+- [x] Martin "Clean AI: Agentic Discipline" ✅ 2026-11-26 (your queued episode) · ~1h *(skip if paywalled)*
+- [x] Harper Reed — "My LLM codegen workflow" ✅ 2026-11-27 · 20m
+- [x] Willison — "Testing and QA" section (Red/green TDD, First run the tests, Agentic manual testing) ✅ 2026-12-03 · 30m
+- [x] "TDD & AI: the gap between claim and practice" ✅ 2026-12-12 (`notes/tdd-ai-gap.md`; comparison §4d) · 15m
+- [x] GitHub Spec Kit — skim ✅ 2026-12-03 (deeper read deferred) · ~1h
 - [x] Practice: **spec → plan → red → green → refactor** — String Calculator kata + the Mars Rover spec-driven exercise (see below) (`experiments/kata-string-calculator/`) — 4 reps + a **requirements-judgment episode**: implemented the kata's "negatives raise" idea, watched it break existing tests, then *consciously dropped it* on physics grounds (negatives carry information). Lesson: spec ideas are hypotheses; a breaking existing test is the validation trigger; human domain judgment is irreducible. **`spec → plan` front half: DONE** via the **Mars Rover** spec-driven exercise
 (`experiments/mars-rover/`) — outline-first recursion, explicit **non-goals**, conventions-as-hypotheses
 (verify-with-expert), `SPEC.md` + `mars-rover.feature` living spec, behavioral-first-red / fake-it→triangulate

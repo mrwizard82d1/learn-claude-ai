@@ -284,6 +284,24 @@ think AI-assisted development changes that general flow, though many developers 
 
 **Open:** he wants to read Spec Kit in more depth later. That's a deferred item, not part of this plan.
 
+### 4d. "TDD & AI: the giant gap between claim and practice" (Kotrotsos) — done 2026-12-12
+
+*Source: Larry's note `notes/tdd-ai-gap.md` only. I did not read the article, so this compares his reading, not mine.*
+
+**What Larry took from it**
+- Agrees with the article's account of how little TDD is actually practiced, and that using unit-test TDD as the constraint on AI is risky.
+- Wanted more on moving the constraint from unit tests to automated acceptance tests (Martin, Beck, Farley).
+- Likes the article's process ideas, but they sit uneasily with a "dark factory": the line between exploration and specification is grey. Write a spec, implement, get feedback, the spec changes, repeat.
+- Key point: unless the person learns *both* what is required and what works, any implementation (human or AI) is sub-optimal. And a sub-optimal result can still be economically viable.
+
+**Against our practice**
+- *Already covered:* the failure the plan flagged (agent skips red, writes tests that confirm existing code) is what `tdd-pairing` guards with the witnessed red and the mutation check. The Rover showed it: tests green on arrival, proven by mutation, not invented reds.
+- *Larry's acceptance-test point is our synthesis A:* acceptance run through the product path is the fixed point; unit tests are inner loop.
+- *Larry's loop (spec, build, learn, revise spec) is the double loop plus the Rover's F7 decisions* (SPEC.md changed as we learned). It also fits the counterweight in the synthesis: the shape of the work persists.
+- *Genuinely new, a tension to keep:* "sub-optimal but economically viable." Our finish gate (measure, fix, measure) is the only part of our practice that pushes against it, and it is optional.
+
+**Hypothesis (14).** The finish gate is where a viable-but-sub-optimal result gets caught. Test it with experiment E: on the next 3 changes, predict whether the gate will find anything, then check.
+
 ## Cross-source synthesis — DECIDED 2026-12-04 (see "Outcome" below the decisions table)
 
 Built for decisions, not summary. Everything below rests on **second-hand sources** (Larry's notes; I have not watched
