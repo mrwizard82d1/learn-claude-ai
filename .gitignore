@@ -20,3 +20,6 @@ Thumbs.db
 # Environment / secrets — never commit your ANTHROPIC_API_KEY
 .env
 .env.*
+
+# Claude Code hook log (Session C experiment)
+.claude/edit-log.tsv

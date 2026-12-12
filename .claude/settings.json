@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '[(now|strftime(\"%Y-%m-%dT%H:%M:%S\")), .tool_name, .tool_input.file_path] | @tsv' >> \"$CLAUDE_PROJECT_DIR/.claude/edit-log.tsv\""
+          }
+        ]
+      }
+    ]
+  }
+}

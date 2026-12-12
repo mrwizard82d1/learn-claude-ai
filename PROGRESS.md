@@ -5,7 +5,7 @@
 **Cadence:** ~1 hr/day, **weekdays only**, front-loaded.
 **Weekends:** off the plan. Saturday = *optional* catch-up if a weekday slipped; **Sunday always off.**
 **Evidence:** commit after each session — the git log is the proof of progress for the OKR.
-**▶ Next session (resume here):**
+**▶ Next session (resume here — current pointer is item 6 below; items 1–5 are history/parked):**
 1. ✅ **DONE — `CLAUDE.md` box.** Personal `RPA/CLAUDE.local.md` imports `@_laj/rpa-architecture/README.md`; confirmed loaded (behavioral test — Claude recited executables / WCF `9296` / REST `7047` from memory, incl. deep specifics only the doc has). git-ignored via `.git/info/exclude`; zero team footprint. *Optional Step 2 (team citizenship):* PR a **lean Architecture section** into the team `CLAUDE.md` — **inline the text** (teammates lack the git-ignored `_laj` import target) or use a committed `.claude/rules/architecture.md`.
 2. *Optional skill polish:* make `architecture-view` **emit an index** templated on your own Orchid go-by (`experiments/orchid/docs_dev/README.md` — Purpose & Scope → "just sketches" caveat → 4+1 sections + TOC), and **prefer SVG** output.
 3. *Parked:* harden `repro-planner` (broad Bash/Write); apply the symbol-anchor rule to it.
@@ -98,7 +98,7 @@ git-recoverable; line optional+ephemeral; symbol-less files use a stable landmar
 `legacy-archaeologist` and `architecture-view`; `repro-planner` should get the same (his work agent).
 
 ## Finish-line plan (post-deadline — no date pressure)
-Sep-30 deadline passed at **~65% complete** (of the whole 5-phase plan). **Re-estimated 2026-12-03: ~80%** (was ~75% on 2026-11-10; Mars Rover counted complete; spec-driven reading block done). By lens: capability ~80% · hours-weighted ~mid-50s · raw checkboxes ~47% (13.5/29, up from 9.5) — the gap is mostly unticked readings and formal items; the applied work isn't a box. **Remaining:** ~3h without D/E (synthesis ~0.5h, Session C ~1h, Academy subagents+MCP ~1h, "TDD & AI gap" reading 15m); D (~4–5h) and E (~1h) add ~5–6h and are under review (memory: `revisit-sessions-d-e`). Not counted in the boxes: the DeepLearning.AI course, three Farley sources, and the `tdd-pairing` / `work-order` baseline edits. No dates now — just a
+Sep-30 deadline passed at **~65% complete** (of the whole 5-phase plan). **Re-estimated 2026-12-12: ~85%** (Session C done; was ~80% on 2026-12-03) (was ~75% on 2026-11-10; Mars Rover counted complete; spec-driven reading block done). By lens: capability ~85% · hours-weighted ~high-50s · raw checkboxes ~52% (15/29, up from 13.5) — the gap is mostly unticked readings and formal items; the applied work isn't a box. **Remaining:** ~1.25h without D/E (Academy subagents+MCP ~1h, "TDD & AI gap" reading 15m; synthesis and Session C done); D (~4–5h) and E (~1h) add ~5–6h and are under review (memory: `revisit-sessions-d-e`). Not counted in the boxes: the DeepLearning.AI course, three Farley sources, and the `tdd-pairing` / `work-order` baseline edits. No dates now — just a
 clean sequence to finish: **~5–6 focused ~1-hr sessions.** (The dated Week 1–4 schedule below is
 **historical**.)
 
@@ -117,7 +117,7 @@ clean sequence to finish: **~5–6 focused ~1-hr sessions.** (The dated Week 1�
   (outer acceptance wrapping inner red→green→refactor), the AI-gap self-checklist, Larry's planning
   idiom, and spec-ideas-as-hypotheses. Mirrored to **both hosts'** user-level (`~/.claude/skills/` +
   `C:\…\.claude\skills\`); now also referenced in the global `CLAUDE.md`. practice → note → skill ✅.
-- [ ] **C — Close Phase-1 tool gaps** — one custom **slash command**, wire one **hook**, run `claude -p`
+- [x] **C — Close Phase-1 tool gaps** ✅ 2026-12-12 — one custom **slash command**, wire one **hook**, run `claude -p`
   once, try `/rewind` once. Finishes Phase 1 to 100%. (1 session)
 - [ ] **D — Phase 3 formal** — write **one small eval** (checklist-based is fine — e.g. for
   `architecture-view` or the pr-review skill) + a real **adversarial-review** pass (implement agent +
@@ -132,7 +132,7 @@ clean sequence to finish: **~5–6 focused ~1-hr sessions.** (The dated Week 1�
   - [x] 2. Dave Farley free (done 2026-11-26): "Acceptance Testing Is the FUTURE of Programming", "How to Actually Succeed with AI Development", Tessl essay "Vibe coding is not the best we can do". (*Correction:* "TDD with an AI Agent" is by Younes / The Software Cook, not Farley — optional, ~1h, unwatched.) → decide on his paid course 404 (ATDD, £599; Black Friday code `BFCM2026` 30% off until 11/30)
   - [x] 3. Uncle Bob "Agentic Discipline" (watched 2026-11-26; notes: `notes/agentic-discipline.md`)
   - [x] 4. Willison Testing & QA ✅ 2026-12-03 · Harper Reed ✅ 2026-11-27 · GitHub Spec Kit intro ✅ 2026-12-03 (deeper read deferred) → **next: cross-source synthesis in `notes/spec-driven-ai.md`**
-  - [ ] 5. Session C (slash command, hook, `claude -p`, `/rewind`) — **not started** (slipped past Thanksgiving week; no date pressure). *Note:* Larry enabled a per-reviewer "hook" in `con:pr-review` (its own `build:`/`tests:` config, not a Claude Code `settings.json` hook) — likely does **not** count here; unconfirmed.
+  - [x] 5. Session C ✅ 2026-12-12 — slash command `.claude/commands/where.md` (`/where`); hook = `PostToolUse` Edit|Write logger in `.claude/settings.json` (fired on a real edit; log `.claude/edit-log.tsv`, git-ignored); `claude -p "/where"` run headless with read-only `--allowedTools`; `/rewind` used (removed a throwaway file; hook log is outside rewind's scope). The `con:pr-review` per-reviewer hook was *not* counted — a real `settings.json` hook was wired instead.
   - [x] 6. Cross-source synthesis ✅ 2026-12-04 (`notes/spec-driven-ai.md`). Adopted: finish gate + product-path acceptance in `tdd-pairing` (3 copies identical); trial: constitution header; optional experiments D (hidden tests), E (hypothesis log), F (spec-only re-run of F7 — the most informative).
 - **Fri 11/27 (~5h) — NOT DONE, under review:** Session D (eval + adversarial review; optional executable-acceptance rep — behave/pytest-bdd) → Session E (subscribe, Indragie, stay-current note, final commit 🎉). Larry says D/E seem less valuable: **ask do / shrink / drop when reached** (memory: `revisit-sessions-d-e`).
 - **Also pending:** `work-order` has no git home (user-level copies only); Windows copies of `tdd-pairing` / `work-order` are ahead of WSL (CON-2551 lessons) — decide whether to sync.
@@ -171,9 +171,9 @@ Remaining ≈ **~17 hours**. Weekdays Sep 8 → Wed Sep 30 (Mon Sep 7 is **Labor
 ## Week 2 · Mon Sep 14 – Fri Sep 18 · Finish Phase 1 + Phase 2 · ~6h
 **Phase 1 (remainder)**
 - [ ] Anthropic Academy: **subagents** + **MCP** modules · ~1h
-- [x] Practice: **custom subagent** — built two read-only agents (`note-distiller`, `legacy-archaeologist`); still to do: one **custom slash command** · ~0.5h
-- [~] Practice: connect one **MCP server** ✅ (`repro-planner` reads Jira via the Atlassian MCP — read-only issue tools, in real use); still to do: wire one **hook**, run `claude -p "..."` · ~1h
-- [x] Practice: context hygiene — used `/compact` (mid-session save) and `/clear` (to de-poison the RPA discovery run) in real use · (`/rewind` not yet tried — the one remaining)
+- [x] Practice: **custom subagent** — built two read-only agents (`note-distiller`, `legacy-archaeologist`); slash command `/where` ✅ 2026-12-12 · ~0.5h
+- [x] Practice: connect one **MCP server** ✅ (`repro-planner` reads Jira via the Atlassian MCP — read-only issue tools, in real use); hook ✅ and `claude -p` ✅ 2026-12-12 · ~1h
+- [x] Practice: context hygiene — used `/compact` (mid-session save) and `/clear` (to de-poison the RPA discovery run) in real use · `/rewind` ✅ 2026-12-12
 - [ ] **Phase 1 exit:** you can drive the whole tool surface, not just familiar paths
 **Phase 2 — formalize the discipline**
 - [ ] Martin "Clean AI: Agentic Discipline" (your queued episode) · ~1h *(skip if paywalled)*
