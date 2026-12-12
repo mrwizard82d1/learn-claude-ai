@@ -218,8 +218,8 @@ Source: Larry's notes in [`willison-testing-and-qa.md`](./willison-testing-and-q
 [Red/green TDD](https://simonwillison.net/guides/agentic-engineering-patterns/red-green-tdd/),
 [First run the tests](https://simonwillison.net/guides/agentic-engineering-patterns/first-run-the-tests/) and
 [Agentic manual testing](https://simonwillison.net/guides/agentic-engineering-patterns/agentic-manual-testing/).
-Recorded as Larry reports it; I haven't read the chapters. (An earlier fetch showed the red/green chapter is short
-and says: confirm the tests fail before implementing, write tests first.)
+Larry read all three. His notes are the base; the "Details beyond Larry's notes" block below comes from a subagent's
+read of the chapters on 2026-12-12 (I have not read them myself; unverified).
 
 **Larry's reading:** liked the ideas, partly because he favors TDD (especially with AI) and anyone imposing real
 software-engineering discipline on AI-generated code. Two items stood out:
@@ -227,6 +227,20 @@ software-engineering discipline on AI-generated code. Two items stood out:
   this first, and is unsure whether it does now.
 - **Agentic manual testing** intrigues him because his work codebase has **erratic unit-test coverage**, QA is being
   asked to test more per unit time to keep up with faster code change, and the problem has long been hard.
+
+**Details beyond Larry's notes** (subagent's read, 2026-12-12)
+- *Red/green:* very short. The red step guards against "building a test that passes already", which did not exercise
+  the new code; the Rover's green-on-arrival finding is the same thing.
+- *First run the tests:* a four-word prompt does three jobs: the agent must learn how to run the suite; the test count
+  signals project size; it puts the agent "in a testing mindset", so it adds tests later. Agents also read tests to
+  learn a feature. His argument: the old excuses (slow, costly to rewrite) "no longer hold", and never-executed code
+  works only by luck. He stops at *run*; he does not record pre-existing failures (our baseline-first does).
+- *Agentic manual testing:* prompts such as "explore that API using `curl`" (explore covers more than test); demo code
+  in `/tmp` so nothing is committed by accident; a defect found manually is fixed with red/green TDD so it joins the
+  suite. Tools: **Rodney** (drives Chrome via DevTools; prompt "run `uvx rodney --help`", "look at screenshots") and
+  **Showboat** (`note`, `exec`, `image`; `exec` records the command *and its real output*, built to stop the agent
+  writing what it hoped happened). He argues agents can maintain flaky browser tests, which lowers their cost.
+- *Correction to Larry's notes:* the chapter is "first run the *tests*", not "the code".
 
 **vs our practice**
 - **Agrees with `tdd-pairing`** on the red-before-green rule, but adds nothing beyond it. The skill is more demanding
@@ -248,9 +262,13 @@ software-engineering discipline on AI-generated code. Two items stood out:
     `~/source/repos/skills/pr-review` (Marcos's import, branch `customize-pr-review`), and made and then **reverted**
     an edit there (`9a4a7f7`, reverted in `097ee74`) that contradicted the plugin's design. Lesson: before judging a
     skill, confirm *which copy is loaded* (compare the frontmatter description with the one in the skill list).
-12. **Agentic manual testing on the erratic-coverage code:** drive a feature manually through an agent to find
-    defects that unit tests miss, then turn what it finds into characterization tests. Needs a real target at work;
-    read the chapter's method first (I haven't).
+12. **Agentic manual testing on the erratic-coverage code.** *Method (from the chapter, unverified):* pick one real
+    feature at work with weak tests. (1) Have an agent drive it (curl for an API; Rodney for a UI) and record the run
+    with Showboat so the output is real, not described. (2) For each defect it finds, write a red test, fix, go green
+    (`legacy-change` characterization first if the area has no net). (3) Keep the Showboat document as the evidence.
+    *Predict before running:* how many defects, and how many a unit test would already have caught. *Judge it by:*
+    defects found per hour against QA's manual rate, and false alarms. *Prerequisite:* a safe, non-production target
+    at work. Larry decides the target.
 
 **Open:** none for #11 (resolved). #12 needs a real target at work.
 ### 4c. GitHub Spec Kit (introduction) — done 2026-12-03
