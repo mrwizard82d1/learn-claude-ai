@@ -170,7 +170,7 @@ Remaining ≈ **~17 hours**. Weekdays Sep 8 → Wed Sep 30 (Mon Sep 7 is **Labor
 
 ## Week 2 · Mon Sep 14 – Fri Sep 18 · Finish Phase 1 + Phase 2 · ~6h
 **Phase 1 (remainder)**
-- [ ] Anthropic Academy: **subagents** + **MCP** modules · ~1h
+- [ ] Anthropic Academy: **subagents** ✅ 2026-12-12 (`notes/academy-subagents.md`; comparison `notes/academy-subagents-vs-ours.md`) · **MCP** module still open · ~1h
 - [x] Practice: **custom subagent** — built two read-only agents (`note-distiller`, `legacy-archaeologist`); slash command `/where` ✅ 2026-12-12 · ~0.5h
 - [x] Practice: connect one **MCP server** ✅ (`repro-planner` reads Jira via the Atlassian MCP — read-only issue tools, in real use); hook ✅ and `claude -p` ✅ 2026-12-12 · ~1h
 - [x] Practice: context hygiene — used `/compact` (mid-session save) and `/clear` (to de-poison the RPA discovery run) in real use · `/rewind` ✅ 2026-12-12
