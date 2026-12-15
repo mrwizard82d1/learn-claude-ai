@@ -98,7 +98,7 @@ git-recoverable; line optional+ephemeral; symbol-less files use a stable landmar
 `legacy-archaeologist` and `architecture-view`; `repro-planner` should get the same (his work agent).
 
 ## Finish-line plan (post-deadline — no date pressure)
-Sep-30 deadline passed at **~65% complete** (of the whole 5-phase plan). **Re-estimated 2026-12-15: ~88%** (Session C done; was ~80% on 2026-12-03) (was ~75% on 2026-11-10; Mars Rover counted complete; spec-driven reading block done). By lens: capability ~85% · hours-weighted ~high-50s · raw checkboxes ~52% (15/29, up from 13.5) — the gap is mostly unticked readings and formal items; the applied work isn't a box. **Remaining (updated 2026-12-15):** ~0h required without D/E (Academy subagents+MCP, "TDD & AI gap" reading, synthesis and Session C all done); D (~4–5h) and E (~1h) add ~5–6h and are under review (memory: `revisit-sessions-d-e`). Not counted in the boxes: the DeepLearning.AI course, three Farley sources, and the `tdd-pairing` / `work-order` baseline edits. No dates now — just a
+Sep-30 deadline passed at **~65% complete** (of the whole 5-phase plan). **Re-estimated 2026-12-15: ~88%** (Session C done; was ~80% on 2026-12-03) (was ~75% on 2026-11-10; Mars Rover counted complete; spec-driven reading block done). By lens: capability ~85% · hours-weighted ~high-50s · raw checkboxes ~52% (15/29, up from 13.5) — the gap is mostly unticked readings and formal items; the applied work isn't a box. **Remaining (updated 2026-12-15, D/E shrunk):** ~0.5h = the "stay current" note + final commit; D and E's other items consciously dropped (Academy subagents+MCP, "TDD & AI gap" reading, synthesis and Session C all done); D/E decision resolved 2026-12-15 (memory: `revisit-sessions-d-e`). Not counted in the boxes: the DeepLearning.AI course, three Farley sources, and the `tdd-pairing` / `work-order` baseline edits. No dates now — just a
 clean sequence to finish: **~5–6 focused ~1-hr sessions.** (The dated Week 1–4 schedule below is
 **historical**.)
 
@@ -119,10 +119,10 @@ clean sequence to finish: **~5–6 focused ~1-hr sessions.** (The dated Week 1�
   `C:\…\.claude\skills\`); now also referenced in the global `CLAUDE.md`. practice → note → skill ✅.
 - [x] **C — Close Phase-1 tool gaps** ✅ 2026-12-12 — one custom **slash command**, wire one **hook**, run `claude -p`
   once, try `/rewind` once. Finishes Phase 1 to 100%. (1 session)
-- [ ] **D — Phase 3 formal** — write **one small eval** (checklist-based is fine — e.g. for
+- [~] **D — Phase 3 formal** — **shrunk 2026-12-15 (Larry): consciously dropped** (eval, adversarial-review pass, Ronacher/Cherny skims; nothing kept). Original scope: write **one small eval** (checklist-based is fine — e.g. for
   `architecture-view` or the pr-review skill) + a real **adversarial-review** pass (implement agent +
   separate review subagent); skim Ronacher / the Boris Cherny talk. (1–2 sessions)
-- [ ] **E — Phase 4 habit + completion** — subscribe to Willison's blog / an agentic newsletter; read
+- [ ] **E — Phase 4 habit + completion** — **shrunk 2026-12-15 (Larry): keep only the "stay current" note and the final completion commit**; subscribe and Indragie consciously dropped. Original scope: subscribe to Willison's blog / an agentic newsletter; read
   Indragie's macOS article (20m); write a "stay current" cadence into `notes/`; **final completion
   commit** 🎉. (1 session, light)
 
@@ -187,17 +187,17 @@ Remaining ≈ **~17 hours**. Weekdays Sep 8 → Wed Sep 30 (Mon Sep 7 is **Labor
 / earned refactor / anchor + independent-oracle tests. **Walking skeleton F1–F6 green & committed;**
 decision-heavy **F7–F9** (bounds / obstacles / invalid input) remain — a good focused next session (F7 done 2026-11-05). · ~1h
 
-## Week 3 · Mon Sep 21 – Fri Sep 25 · Phase 3 · ~5h
+## Week 3 · Mon Sep 21 – Fri Sep 25 · Phase 3 · ~5h  *(`[~]` = consciously dropped 2026-12-15, with Session D shrunk)*
 - [ ] Subagents & orchestration guide · 45m
-- [ ] Hamel Husain — "Your AI Product Needs Evals" · 1h
-- [ ] Ronacher — "Agentic Coding Recommendations" + "Agent Design Is Still Hard" · 1h
-- [ ] Boris Cherny talk — "Claude Code and the Evolution of Agentic Coding" · 18m
-- [ ] Practice: **adversarial review** (implement agent + separate review subagent) · ~1h
-- [ ] Practice: write one small **eval** (even checklist-based) for a repeated task · ~0.5h
+- [~] Hamel Husain — "Your AI Product Needs Evals" · 1h
+- [~] Ronacher — "Agentic Coding Recommendations" + "Agent Design Is Still Hard" · 1h
+- [~] Boris Cherny talk — "Claude Code and the Evolution of Agentic Coding" · 18m
+- [~] Practice: **adversarial review** (implement agent + separate review subagent) · ~1h
+- [~] Practice: write one small **eval** (even checklist-based) for a repeated task · ~0.5h
 
 ## Week 4 · Mon Sep 28 – Wed Sep 30 · Phase 4 + completion · ~2h + buffer
-- [ ] Subscribe to Simon Willison's blog / *Agentic Engineering Patterns*
-- [ ] Read Indragie — "I Shipped a macOS App Built Entirely by Claude Code" · 20m
+- [~] Subscribe to Simon Willison's blog / *Agentic Engineering Patterns*
+- [~] Read Indragie — "I Shipped a macOS App Built Entirely by Claude Code" · 20m
 - [ ] Write the "stay current" habit into `notes/` (cadence + sources)
 - [ ] **Buffer:** mop up anything that slipped (a Saturday, if needed)
 - [ ] **DONE** — final commit marking 5-phase completion 🎉
