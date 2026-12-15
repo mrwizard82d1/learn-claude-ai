@@ -98,7 +98,7 @@ git-recoverable; line optional+ephemeral; symbol-less files use a stable landmar
 `legacy-archaeologist` and `architecture-view`; `repro-planner` should get the same (his work agent).
 
 ## Finish-line plan (post-deadline — no date pressure)
-Sep-30 deadline passed at **~65% complete** (of the whole 5-phase plan). **Re-estimated 2026-12-12: ~85%** (Session C done; was ~80% on 2026-12-03) (was ~75% on 2026-11-10; Mars Rover counted complete; spec-driven reading block done). By lens: capability ~85% · hours-weighted ~high-50s · raw checkboxes ~52% (15/29, up from 13.5) — the gap is mostly unticked readings and formal items; the applied work isn't a box. **Remaining:** ~1.25h without D/E (Academy subagents+MCP ~1h, "TDD & AI gap" reading 15m; synthesis and Session C done); D (~4–5h) and E (~1h) add ~5–6h and are under review (memory: `revisit-sessions-d-e`). Not counted in the boxes: the DeepLearning.AI course, three Farley sources, and the `tdd-pairing` / `work-order` baseline edits. No dates now — just a
+Sep-30 deadline passed at **~65% complete** (of the whole 5-phase plan). **Re-estimated 2026-12-15: ~88%** (Session C done; was ~80% on 2026-12-03) (was ~75% on 2026-11-10; Mars Rover counted complete; spec-driven reading block done). By lens: capability ~85% · hours-weighted ~high-50s · raw checkboxes ~52% (15/29, up from 13.5) — the gap is mostly unticked readings and formal items; the applied work isn't a box. **Remaining (updated 2026-12-15):** ~0h required without D/E (Academy subagents+MCP, "TDD & AI gap" reading, synthesis and Session C all done); D (~4–5h) and E (~1h) add ~5–6h and are under review (memory: `revisit-sessions-d-e`). Not counted in the boxes: the DeepLearning.AI course, three Farley sources, and the `tdd-pairing` / `work-order` baseline edits. No dates now — just a
 clean sequence to finish: **~5–6 focused ~1-hr sessions.** (The dated Week 1–4 schedule below is
 **historical**.)
 
@@ -170,7 +170,7 @@ Remaining ≈ **~17 hours**. Weekdays Sep 8 → Wed Sep 30 (Mon Sep 7 is **Labor
 
 ## Week 2 · Mon Sep 14 – Fri Sep 18 · Finish Phase 1 + Phase 2 · ~6h
 **Phase 1 (remainder)**
-- [ ] Anthropic Academy: **subagents** ✅ 2026-12-12 (`notes/academy-subagents.md`; comparison `notes/academy-subagents-vs-ours.md`) · **MCP** module still open · ~1h
+- [x] Anthropic Academy: **subagents** ✅ 2026-12-12 (`notes/academy-subagents.md`; comparison `notes/academy-subagents-vs-ours.md`) · **MCP** ✅ 2026-12-15 ("Introduction to Model Context Protocol", 10 lessons + quiz, badge; `notes/academy-mcp.md`; comparison `notes/academy-mcp-vs-ours.md`, hypothesis 16) · ~1h
 - [x] Practice: **custom subagent** — built two read-only agents (`note-distiller`, `legacy-archaeologist`); slash command `/where` ✅ 2026-12-12 · ~0.5h
 - [x] Practice: connect one **MCP server** ✅ (`repro-planner` reads Jira via the Atlassian MCP — read-only issue tools, in real use); hook ✅ and `claude -p` ✅ 2026-12-12 · ~1h
 - [x] Practice: context hygiene — used `/compact` (mid-session save) and `/clear` (to de-poison the RPA discovery run) in real use · `/rewind` ✅ 2026-12-12
