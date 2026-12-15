@@ -13,7 +13,7 @@
 5. ✅ **Mars Rover spec-driven exercise — COMPLETE (decided 2026-11-10).** Walking skeleton F1–F6 + **F7 (grid bounds + placement) done 2026-11-05** (commits `040ca06`…`c06d6a6`). **F8 (obstacles) and F9 (invalid / mixed-case input) are consciously DROPPED** — the practice goals were met at F7 (spec ideas are hypotheses, applied to our own plan); they stay in `SPEC.md` as out of scope. A Clojure port is Larry's personal side project, **outside this plan** (memory: `clojure-mars-rover-decisions`).
    - **F7 outcome (decisions in `SPEC.md`):** Earth-side simulator / pre-flight planner; bounded to keep radio contact; origin = landing site; square, edge-inclusive; wrap rejected; `grid.place(rover)` → `Placed(PlacedRover) | OffGrid`; `grid.execute(placed, cmds)` → `Completed(placed) | Halted(placed, index, command)`; a halt stops the batch. Accepted gaps (no constructor guard; `PlacedRover` doesn't record its grid) are documented in its docstring.
    - **Practice lessons banked:** (1) after the one real red, the remaining tests were *green on arrival* — proved by **mutation** (mutate, watch red, restore), not by inventing reds; (2) **mutation-harness gotchas**: clear `__pycache__` / `python -B` (same-size, same-second edits ran stale bytecode) and restore from a saved copy, never `git checkout` over uncommitted work; (3) **red-first migration with a compat shim**, tests migrated by the **rule of three** (one, two, then batch); (4) Python can't seal constructors → chose a docstring warning over a token guard (simplicity).
-6. ✅ **DONE 2026-10-01 — the sequel skill:** crystallized [`notes/tdd-with-agents.md`](./notes/tdd-with-agents.md) into the **personal `tdd-pairing` skill** (user-level, both hosts; commit `6e78d57`). See finish-line **Session B** below. **▶ Next working step (updated 2026-12-04): Session C (Phase-1 tool gaps: slash command, hook, `claude -p`, `/rewind`) — see the Finish-line plan below. The spec-driven synthesis is done; optional experiments D/E/F are in `notes/spec-driven-ai.md`.**
+6. ✅ **DONE 2026-10-01 — the sequel skill:** crystallized [`notes/tdd-with-agents.md`](./notes/tdd-with-agents.md) into the **personal `tdd-pairing` skill** (user-level, both hosts; commit `6e78d57`). See finish-line **Session B** below. **▶ ALL DONE 2026-12-15 — plan complete; nothing is pending (optional experiments and housekeeping are listed in memory, not required). Earlier pointer (history): Session C (Phase-1 tool gaps: slash command, hook, `claude -p`, `/rewind`) — see the Finish-line plan below. The spec-driven synthesis is done; optional experiments D/E/F are in `notes/spec-driven-ai.md`.**
 *(Done: RPA-diagram grading — approach validated, deep accuracy TBD as you learn RPA · `Sdk=Web`/`AddWindowsService` encode ✅ · RPA doc already lives in `_laj` ✅ · symbol-anchor rule ✅.)*
 
 **Applied track — skill (log 2026-09-15):** harvested the review-relevant slice of
@@ -98,7 +98,7 @@ git-recoverable; line optional+ephemeral; symbol-less files use a stable landmar
 `legacy-archaeologist` and `architecture-view`; `repro-planner` should get the same (his work agent).
 
 ## Finish-line plan (post-deadline — no date pressure)
-Sep-30 deadline passed at **~65% complete** (of the whole 5-phase plan). **Re-estimated 2026-12-15: ~88%** (Session C done; was ~80% on 2026-12-03) (was ~75% on 2026-11-10; Mars Rover counted complete; spec-driven reading block done). By lens: capability ~85% · hours-weighted ~high-50s · raw checkboxes ~52% (15/29, up from 13.5) — the gap is mostly unticked readings and formal items; the applied work isn't a box. **Remaining (updated 2026-12-15, D/E shrunk):** ~0.5h = the "stay current" note + final commit; D and E's other items consciously dropped (Academy subagents+MCP, "TDD & AI gap" reading, synthesis and Session C all done); D/E decision resolved 2026-12-15 (memory: `revisit-sessions-d-e`). Not counted in the boxes: the DeepLearning.AI course, three Farley sources, and the `tdd-pairing` / `work-order` baseline edits. No dates now — just a
+Sep-30 deadline passed at **~65% complete** (of the whole 5-phase plan). **COMPLETE 2026-12-15: 100%** (shrunk plan; D and most of E consciously dropped; was ~88% earlier the same day; ~85% on 2026-12-12) (Session C done; was ~80% on 2026-12-03) (was ~75% on 2026-11-10; Mars Rover counted complete; spec-driven reading block done). By lens: capability ~85% · hours-weighted ~high-50s · raw checkboxes ~52% (15/29, up from 13.5) — the gap is mostly unticked readings and formal items; the applied work isn't a box. **Remaining:** none. The "stay current" note is written and its three routines are scheduled; D and E's other items were consciously dropped (Academy subagents+MCP, "TDD & AI gap" reading, synthesis and Session C all done); D/E decision resolved 2026-12-15 (memory: `revisit-sessions-d-e`). Not counted in the boxes: the DeepLearning.AI course, three Farley sources, and the `tdd-pairing` / `work-order` baseline edits. No dates now — just a
 clean sequence to finish: **~5–6 focused ~1-hr sessions.** (The dated Week 1–4 schedule below is
 **historical**.)
 
@@ -122,7 +122,7 @@ clean sequence to finish: **~5–6 focused ~1-hr sessions.** (The dated Week 1�
 - [~] **D — Phase 3 formal** — **shrunk 2026-12-15 (Larry): consciously dropped** (eval, adversarial-review pass, Ronacher/Cherny skims; nothing kept). Original scope: write **one small eval** (checklist-based is fine — e.g. for
   `architecture-view` or the pr-review skill) + a real **adversarial-review** pass (implement agent +
   separate review subagent); skim Ronacher / the Boris Cherny talk. (1–2 sessions)
-- [ ] **E — Phase 4 habit + completion** — **shrunk 2026-12-15 (Larry): keep only the "stay current" note and the final completion commit**; subscribe and Indragie consciously dropped. Original scope: subscribe to Willison's blog / an agentic newsletter; read
+- [x] **E — Phase 4 habit + completion** ✅ 2026-12-15 — **shrunk 2026-12-15 (Larry): keep only the "stay current" note and the final completion commit**; subscribe and Indragie consciously dropped. Original scope: subscribe to Willison's blog / an agentic newsletter; read
   Indragie's macOS article (20m); write a "stay current" cadence into `notes/`; **final completion
   commit** 🎉. (1 session, light)
 
@@ -196,11 +196,11 @@ decision-heavy **F7–F9** (bounds / obstacles / invalid input) remain — a goo
 - [~] Practice: write one small **eval** (even checklist-based) for a repeated task · ~0.5h
 
 ## Week 4 · Mon Sep 28 – Wed Sep 30 · Phase 4 + completion · ~2h + buffer
-- [~] Subscribe to Simon Willison's blog / *Agentic Engineering Patterns*
+- [x] Subscribe to Simon Willison's blog / *Agentic Engineering Patterns* ✅ 2026-12-15 (as a weekly emailed digest routine, not a subscription)
 - [~] Read Indragie — "I Shipped a macOS App Built Entirely by Claude Code" · 20m
-- [ ] Write the "stay current" habit into `notes/` (cadence + sources)
+- [x] Write the "stay current" habit into `notes/` (cadence + sources) ✅ 2026-12-15 (`notes/stay-current.md`; routines: weekly Willison `trig_01AV9HtpzSB3S7Kz21iiqvvE`, monthly Academy `trig_01QFe1xzE7DezehVRfC4MfgX`, quarterly docs/releases `trig_01QRfZ68Jk3RfjqsxvaD4Mxs`)
 - [ ] **Buffer:** mop up anything that slipped (a Saturday, if needed)
-- [ ] **DONE** — final commit marking 5-phase completion 🎉
+- [x] **DONE** — final commit marking 5-phase completion 🎉 2026-12-15
 
 ---
 
